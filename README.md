@@ -20,14 +20,20 @@ Ground-truth (GT) depth provides a controlled reference. MASt3R supplies learned
 
 Each setting covers five TUM Freiburg 1 sequences and three seeds. The tables contain 390 GT runs and 450 MASt3R runs.
 
-| Question | Observation | Evidence |
-|---|---|---|
-| When should depth run? | Keyframe updates improved sequential throughput by **3.85–6.74×** in three separate timing tests. | [Timing](results/timing) |
-| Can the tracker reuse older points? | Spatial queries recovered older observations without searching a long frame history. | [Query](results/gt/query/table.md) |
-| Which frames become keyframes? | Low inlier count triggered most insertions. Accuracy differences between rules were small relative to seed variation. | [Rules](results/gt/kfrules/table.md) |
-| Does scale correction accumulate drift? | Bounding the correction reduced drift with learned depth. | [Scale](results/mast3r/scale/table.md) |
-| Can the tracker recover focal length? | Estimates stayed close to the initialization used to build the map. | [Focal length](results/gt/focal/table.md) |
-| Does stricter confidence filtering help? | Raising the threshold from 1 to 6 reduced measured error but increased lost frames from **3.1% to 74.2%**. | [Confidence](results/mast3r/conf/table.md) |
+![Experimental findings](docs/findings.svg)
+
+[Timing](results/timing) · [Query](results/gt/query/table.md) · [Rules](results/gt/kfrules/table.md) · [Scale](results/mast3r/scale/table.md) · [Focal length](results/gt/focal/table.md) · [Confidence](results/mast3r/conf/table.md)
+
+<details><summary>Text version</summary>
+
+- When should depth run? · Keyframe updates improved sequential throughput by **3.85–6.74×** in three separate timing tests. · [Timing](results/timing)
+- Can the tracker reuse older points? · Spatial queries recovered older observations without searching a long frame history. · [Query](results/gt/query/table.md)
+- Which frames become keyframes? · Low inlier count triggered most insertions. Accuracy differences between rules were small relative to seed variation. · [Rules](results/gt/kfrules/table.md)
+- Does scale correction accumulate drift? · Bounding the correction reduced drift with learned depth. · [Scale](results/mast3r/scale/table.md)
+- Can the tracker recover focal length? · Estimates stayed close to the initialization used to build the map. · [Focal length](results/gt/focal/table.md)
+- Does stricter confidence filtering help? · Raising the threshold from 1 to 6 reduced measured error but increased lost frames from **3.1% to 74.2%**. · [Confidence](results/mast3r/conf/table.md)
+
+</details>
 
 ### Spatial queries and matching cost
 
@@ -45,11 +51,17 @@ Compare trajectory error alongside tracking loss. A run can look accurate on the
 
 Sequential execution on an RTX 4070 Laptop GPU, 400 frames per sequence. ATE is trajectory RMSE after Sim(3) alignment. Each pair goes from **every frame → keyframes only**.
 
-| Sequence | FPS | Speedup | ATE (cm) |
-|---|---:|---:|---:|
-| [xyz](results/timing/fr1_xyz.json) | 1.09 → 7.35 | **6.74×** | 2.18 → 2.06 |
-| [desk](results/timing/fr1_desk.json) | 1.05 → 4.19 | **4.00×** | 5.81 → 6.25 |
-| [room](results/timing/fr1_room.json) | 1.08 → 4.16 | **3.85×** | 7.70 → 7.73 |
+![Sequential timing](docs/timing.svg)
+
+[xyz](results/timing/fr1_xyz.json) · [desk](results/timing/fr1_desk.json) · [room](results/timing/fr1_room.json)
+
+<details><summary>Text version</summary>
+
+- [xyz](results/timing/fr1_xyz.json) · FPS 1.09 → 7.35 · Speedup **6.74×** · ATE (cm) 2.18 → 2.06
+- [desk](results/timing/fr1_desk.json) · FPS 1.05 → 4.19 · Speedup **4.00×** · ATE (cm) 5.81 → 6.25
+- [room](results/timing/fr1_room.json) · FPS 1.08 → 4.16 · Speedup **3.85×** · ATE (cm) 7.70 → 7.73
+
+</details>
 
 ## Try it on CPU
 
@@ -66,12 +78,18 @@ For learned depth and the five recommended experiments, follow the [English guid
 
 ## Repository guide
 
-| Path | Contents |
-|---|---|
-| [kfslam](kfslam) · [configs](configs) | Tracking, mapping, evaluation and defaults |
-| [scripts](scripts) · [tests](tests) | Data preparation, experiments and CPU checks |
-| [results](results) | Per-run CSVs, aggregate tables and timing JSON |
-| [docs](docs) | [Design choices](docs/method.md), [18 figures](docs/figures) and [full experiment notes](docs/experiments.md) |
+![Repository guide](docs/repository.svg)
+
+[kfslam](kfslam) · [configs](configs) · [scripts](scripts) · [tests](tests) · [results](results) · [docs](docs) · [Design choices](docs/method.md) · [18 figures](docs/figures) · [full experiment notes](docs/experiments.md)
+
+<details><summary>Text version</summary>
+
+- [kfslam](kfslam) · [configs](configs) · Tracking, mapping, evaluation and defaults
+- [scripts](scripts) · [tests](tests) · Data preparation, experiments and CPU checks
+- [results](results) · Per-run CSVs, aggregate tables and timing JSON
+- [docs](docs) · [Design choices](docs/method.md), [18 figures](docs/figures) and [full experiment notes](docs/experiments.md)
+
+</details>
 
 ## Reference and scope
 
