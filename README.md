@@ -1,18 +1,35 @@
 <h1 align="center">Mini-KFSLAM</h1>
 
-[![Python](https://img.shields.io/badge/Python-3.10-238636.svg)](docs/quickstart.md) [![Dataset](https://img.shields.io/badge/TUM_RGB--D-5_sequences-0969da.svg)](results) [![Runs](https://img.shields.io/badge/Ablation-840_runs-8250df.svg)](results) [![Scope](https://img.shields.io/badge/SLAM--MER-Front_end-6e7781.svg)](docs/method.md)
+<p align="center">
+  <strong>A Python reimplementation of the SLAM-MER front end.</strong><br>
+  How often does a monocular SLAM tracker need a new depth map?
+</p>
 
-#### How often does a monocular SLAM tracker need a new depth map?
+<p align="center">
+  Kwangwoon University &nbsp;·&nbsp; Robot Navigation &nbsp;·&nbsp; 2026
+</p>
+
+<p align="center">
+  <strong><a href="docs/quickstart.md">Run the demo</a> &nbsp;·&nbsp; <a href="results">Explore the results</a> &nbsp;·&nbsp; <a href="docs/method.md">Implementation</a> &nbsp;·&nbsp; <a href="docs/experiments.md">Detailed analysis (한국어)</a></strong>
+</p>
+
+<p align="center">
+  <a href="docs/quickstart.md"><img alt="Python" src="https://img.shields.io/badge/Python-3.10-238636.svg"></a> <a href="results"><img alt="Dataset" src="https://img.shields.io/badge/TUM_RGB--D-5_sequences-0969da.svg"></a> <a href="results"><img alt="Runs" src="https://img.shields.io/badge/Ablation-840_runs-8250df.svg"></a> <a href="docs/method.md"><img alt="Scope" src="https://img.shields.io/badge/SLAM--MER-Front_end-6e7781.svg"></a>
+</p>
+
+---
+
+## Overview
 
 On TUM `fr1_xyz`, Mini-KFSLAM used depth on **9 of 400 frames**. Sequential throughput rose from **1.09 to 7.35 FPS**, while trajectory error stayed near **2 cm**. A smaller map also cut matching time from 142 to 12 ms per frame.
-
-[Run the demo](docs/quickstart.md) · [Explore the results](results) · [Implementation](docs/method.md) · [Detailed analysis (한국어)](docs/experiments.md)
 
 ## How it works
 
 This Python reimplementation isolates the front end of [SLAM-MER](https://github.com/slam-mer/slam-mer). Every frame contributes a pose estimate when tracking succeeds. Only selected keyframes add depth to the map.
 
-![Tracking and keyframe mapping](docs/pipeline.svg)
+<p align="center">
+  <img src="docs/pipeline.svg" alt="Tracking and keyframe mapping" width="780">
+</p>
 
 Ground-truth (GT) depth provides a controlled reference. MASt3R supplies learned depth for the monocular experiments.
 
@@ -20,9 +37,13 @@ Ground-truth (GT) depth provides a controlled reference. MASt3R supplies learned
 
 Each setting covers five TUM Freiburg 1 sequences and three seeds. The tables contain 390 GT runs and 450 MASt3R runs.
 
-![Experimental findings](docs/findings.svg)
+<p align="center">
+  <img src="docs/findings.svg" alt="Experimental findings" width="780">
+</p>
 
-[Timing](results/timing) · [Query](results/gt/query/table.md) · [Rules](results/gt/kfrules/table.md) · [Scale](results/mast3r/scale/table.md) · [Focal length](results/gt/focal/table.md) · [Confidence](results/mast3r/conf/table.md)
+<p align="center">
+  <a href="results/timing">Timing</a> · <a href="results/gt/query/table.md">Query</a> · <a href="results/gt/kfrules/table.md">Rules</a> · <a href="results/mast3r/scale/table.md">Scale</a> · <a href="results/gt/focal/table.md">Focal length</a> · <a href="results/mast3r/conf/table.md">Confidence</a>
+</p>
 
 <details><summary>Text version</summary>
 
@@ -39,21 +60,29 @@ Each setting covers five TUM Freiburg 1 sequences and three seeds. The tables co
 
 With GT depth, a 64 cm spatial grid and a 1,000-frame temporal buffer produced similar mean trajectory errors (8.9 and 8.8 cm). The grid roughly halved matching time, from 145 to 74 ms.
 
-![Spatial and temporal queries with GT depth](docs/figures/gt_query_tradeoff.png)
+<p align="center">
+  <img src="docs/figures/gt_query_tradeoff.png" alt="Spatial and temporal queries with GT depth" width="780">
+</p>
 
 ### What changes with learned depth?
 
 Compare trajectory error alongside tracking loss. A run can look accurate on the frames where the tracker still returns a pose.
 
-![Ground-truth and learned depth across experiments](docs/figures/all_gt_vs_mast3r.png)
+<p align="center">
+  <img src="docs/figures/all_gt_vs_mast3r.png" alt="Ground-truth and learned depth across experiments" width="780">
+</p>
 
 ### End-to-end timing
 
 Sequential execution on an RTX 4070 Laptop GPU, 400 frames per sequence. ATE is trajectory RMSE after Sim(3) alignment. Each pair goes from **every frame → keyframes only**.
 
-![Sequential timing](docs/timing.svg)
+<p align="center">
+  <img src="docs/timing.svg" alt="Sequential timing" width="660">
+</p>
 
-[xyz](results/timing/fr1_xyz.json) · [desk](results/timing/fr1_desk.json) · [room](results/timing/fr1_room.json)
+<p align="center">
+  <a href="results/timing/fr1_xyz.json">xyz</a> · <a href="results/timing/fr1_desk.json">desk</a> · <a href="results/timing/fr1_room.json">room</a>
+</p>
 
 <details><summary>Text version</summary>
 
@@ -78,9 +107,13 @@ For learned depth and the five recommended experiments, follow the [English guid
 
 ## Repository guide
 
-![Repository guide](docs/repository.svg)
+<p align="center">
+  <img src="docs/repository.svg" alt="Repository guide" width="660">
+</p>
 
-[kfslam](kfslam) · [configs](configs) · [scripts](scripts) · [tests](tests) · [results](results) · [docs](docs) · [Design choices](docs/method.md) · [18 figures](docs/figures) · [full experiment notes](docs/experiments.md)
+<p align="center">
+  <a href="kfslam">kfslam</a> · <a href="configs">configs</a> · <a href="scripts">scripts</a> · <a href="tests">tests</a> · <a href="results">results</a> · <a href="docs">docs</a> · <a href="docs/method.md">Design choices</a> · <a href="docs/figures">18 figures</a> · <a href="docs/experiments.md">full experiment notes</a>
+</p>
 
 <details><summary>Text version</summary>
 
