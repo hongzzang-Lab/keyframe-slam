@@ -1,0 +1,11 @@
+# core (CPU): unit tests, synthetic data, ORB features, GT depth, plots
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+pyyaml>=6.0
+pytest>=7.0
+matplotlib>=3.7
+# GPU (ALIKED features, MASt3R depth): see docs/SETUP.md, tested with torch 2.5.1 + CUDA 12.1
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install git+https://github.com/cvg/LightGlue.git
+# optional: rerun-sdk (visualisation), faiss-cpu (faster matching on big maps)

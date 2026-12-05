@@ -1,0 +1,30 @@
+[
+  {
+    "setting": "paper (depth at keyframes)",
+    "frames": 400,
+    "keyframes": 9,
+    "ms_feat": 53.10785529715762,
+    "ms_query": 1.7313953488372091,
+    "ms_match": 12.476511627906977,
+    "ms_pnp": 10.144806201550388,
+    "ms_track_frame": 80.52935400516796,
+    "ms_keyframe": 669.7475,
+    "fps_sequential": 7.354254014933963,
+    "ate_all": 0.02060243593994683,
+    "fps_tracking": 12.41783213529597
+  },
+  {
+    "setting": "depth at every frame",
+    "frames": 400,
+    "keyframes": 400,
+    "ms_feat": 57.75230379746834,
+    "ms_query": 20.108582278481013,
+    "ms_match": 142.47837974683543,
+    "ms_pnp": 8.739518987341773,
+    "ms_track_frame": NaN,
+    "ms_keyframe": 627.1045316455696,
+    "fps_sequential": 1.0907490973637564,
+    "ate_all": 0.021755507982307243,
+    "fps_tracking": NaN
+  }
+]
