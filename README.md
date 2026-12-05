@@ -1,4 +1,4 @@
-# Mini-KFSLAM
+<h1 align="center">Mini-KFSLAM</h1>
 
 [![Python](https://img.shields.io/badge/Python-3.10-238636.svg)](docs/quickstart.md) [![Dataset](https://img.shields.io/badge/TUM_RGB--D-5_sequences-0969da.svg)](results) [![Runs](https://img.shields.io/badge/Ablation-840_runs-8250df.svg)](results) [![Scope](https://img.shields.io/badge/SLAM--MER-Front_end-6e7781.svg)](docs/method.md)
 
